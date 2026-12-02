@@ -4,11 +4,13 @@ const path = require('path');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'public');
-const SITE = process.env.SITE_URL || 'https://lavflex.vetoragencia.com.br';
+const SITE = process.env.SITE_URL || 'https://lavflexmarilia.com.br';
+// páginas de serviço: servidas sem .html (cleanUrls no vercel.json, que o vetor-funcs também lê)
+const SERVICOS = ['lavagem-de-tapete-marilia', 'lavagem-de-cortina-marilia', 'lavagem-de-tenis-marilia'];
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-['index.html', 'painel.html', 'conta.html', 'seed.js', 'ga.js', 'img', 'og.png'].forEach((rel) => {
+['index.html', 'painel.html', 'conta.html', 'seed.js', 'ga.js', 'servico.css', 'img', 'og.png', ...SERVICOS.map((s) => s + '.html')].forEach((rel) => {
   const from = path.join(ROOT, rel);
   if (fs.existsSync(from)) fs.cpSync(from, path.join(OUT, rel), { recursive: true });
 });
@@ -33,8 +35,14 @@ const tags = `<link rel="canonical" href="${SITE}/">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>`;
+// as páginas de serviço já trazem canonical e JSON-LD com lavflexmarilia.com.br; outro SITE_URL troca o domínio
+SERVICOS.forEach((s) => {
+  const f = path.join(OUT, s + '.html');
+  if (fs.existsSync(f)) fs.writeFileSync(f, fs.readFileSync(f, 'utf8').split('https://lavflexmarilia.com.br').join(SITE));
+});
 const idx = path.join(OUT, 'index.html');
 if (fs.existsSync(idx)) fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replace('</head>', tags));
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /painel\nDisallow: /conta\nSitemap: ${SITE}/sitemap.xml\n`);
-fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/</loc></url></urlset>\n`);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  ['/', ...SERVICOS.map((s) => '/' + s)].map((u) => `  <url><loc>${SITE}${u}</loc></url>\n`).join('') + `</urlset>\n`);
 console.log('public/ pronto');
