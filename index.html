@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<script src="/ga.js" defer></script>
 <style>
 /* Lav-Flex: etiqueta de cuidado. Tokens da marca com cada cor no seu lugar. */
 :root {
@@ -969,7 +970,7 @@ p { margin: 0 0 1em; }
       <img src="/img/logo.webp" alt="Lav-Flex" width="60" height="60">
       <p>Lav-Flex Lavanderia<span>Wet Cleaning e passadoria em Marília</span></p>
     </div>
-    <p class="rod-info"><span id="rod-tel">(14) 99885-2752</span><br><a href="/conta">Minha conta</a></p>
+    <p class="rod-info"><a id="rod-tel" href="tel:+5514998852752">(14) 99885-2752</a><br><a href="/conta">Minha conta</a></p>
     <div class="vetor-cred">
       <a class="vetor" href="https://vetoragencia.com.br" target="_blank" rel="noopener"><img src="/img/vetor.svg" alt="" width="22" height="22">Desenvolvido por <b>Vetor Agência</b></a>
       <span><a href="https://instagram.com/vetor_agencia" target="_blank" rel="noopener">@vetor_agencia</a> <a href="https://wa.me/5514997463040?text=Oi!%20Vi%20o%20site%20da%20Lav-Flex%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener">Quer um site assim? Fale com a gente</a></span>
@@ -1010,6 +1011,7 @@ function renderLoja() {
   $$('[data-aval]').forEach((el) => (el.textContent = L.avaliacoesGoogle + ' avaliações'));
   $('#endereco').textContent = L.endereco;
   $('#rod-tel').textContent = L.telefone;
+  $('#rod-tel').href = 'tel:+55' + String(L.telefone || '').replace(/\D/g, '');
   if (L.mapa) $$('[data-mapa]').forEach((a) => (a.href = L.mapa));
   if (L.instagram) { $('#link-ig').href = 'https://instagram.com/' + L.instagram; $('#link-ig span').textContent = '@' + L.instagram; }
   $('#horas').innerHTML = (L.horarios || []).map((h) =>

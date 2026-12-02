@@ -8,7 +8,7 @@ const SITE = process.env.SITE_URL || 'https://lavflex.vetoragencia.com.br';
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-['index.html', 'painel.html', 'conta.html', 'seed.js', 'img', 'og.png'].forEach((rel) => {
+['index.html', 'painel.html', 'conta.html', 'seed.js', 'ga.js', 'img', 'og.png'].forEach((rel) => {
   const from = path.join(ROOT, rel);
   if (fs.existsSync(from)) fs.cpSync(from, path.join(OUT, rel), { recursive: true });
 });
