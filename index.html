@@ -745,7 +745,7 @@ p { margin: 0 0 1em; }
             <span class="corda" aria-hidden="true"></span>
             <svg class="no" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 0v5C12 7 9.5 17 11 25c1.2 6 4.6 9.6 9 11M20 5c8 2 10.5 12 9 20-1.2 6-4.6 9.6-9 11" fill="none" stroke="#0F2A5C" stroke-width="2" stroke-linecap="round"/></svg>
             <span class="ilhos" aria-hidden="true"></span>
-            <form class="tag" id="form-rastreio" novalidate>
+            <form class="tag" id="form-rastreio" novalidate hidden>
               <div class="tag-stub">
                 <img src="/img/logo.webp" alt="" width="44" height="44">
                 <p><b>Lav-<i>Flex</i></b><br>Comanda do cliente</p>
@@ -757,12 +757,11 @@ p { margin: 0 0 1em; }
                 <input class="campo" id="codigo" name="c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LF-7K3M9P" maxlength="14" aria-describedby="codigo-erro codigo-ajuda">
                 <p class="erro" id="codigo-erro" role="alert"></p>
                 <button class="btn btn-navy btn-bloco" type="submit" id="btn-rastrear">Rastrear</button>
-                <button type="button" class="dica" id="dica">Teste com o código de exemplo <b>LF-7K3M9P</b></button>
                 <p class="ajuda" id="codigo-ajuda">O código vem impresso na comanda que você recebe no balcão, junto com um QR code.</p>
                 <button type="button" class="dica" data-trocar="cliente">Já é cliente cadastrado? <b>Entre com seu número</b></button>
               </div>
             </form>
-            <form class="tag" id="form-cliente" novalidate hidden>
+            <form class="tag" id="form-cliente" novalidate>
               <div class="tag-stub">
                 <img src="/img/logo.webp" alt="" width="44" height="44">
                 <p><b>Lav-<i>Flex</i></b><br>Área do cliente</p>
@@ -771,7 +770,7 @@ p { margin: 0 0 1em; }
               <div class="tag-corpo">
                 <h2 class="tag-tit">Minhas roupas</h2>
                 <label for="cli-numero">Número do cliente</label>
-                <input class="campo" id="cli-numero" name="cliente" inputmode="numeric" autocomplete="username" placeholder="Ex.: 16" maxlength="9" aria-describedby="cli-erro cli-ajuda">
+                <input class="campo" id="cli-numero" name="cliente" inputmode="numeric" autocomplete="username" placeholder="Número da nota" maxlength="9" aria-describedby="cli-erro cli-ajuda">
                 <label for="cli-senha" class="rot-senha">Senha</label>
                 <input class="campo" id="cli-senha" name="senha" type="password" inputmode="numeric" autocomplete="current-password" placeholder="0000" maxlength="4" aria-describedby="cli-erro cli-ajuda">
                 <p class="erro" id="cli-erro" role="alert"></p>
@@ -1605,14 +1604,14 @@ fCli.addEventListener('submit', async (e) => {
   rec.focus({ preventScroll: true });
 });
 campo.addEventListener('input', () => { if (erroEl.textContent) limparErro(); });
-$('#dica').addEventListener('click', () => { campo.value = 'LF-7K3M9P'; limparErro(); campo.focus(); });
 // links "Rastrear" levam até a comanda e já põem o cursor no campo
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-ir-rastreio], a[href="#rastrear"]');
   if (!a) return;
   e.preventDefault();
   $('#rastrear').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
-  setTimeout(() => { campo.focus({ preventScroll: true }); campo.select(); }, RM ? 0 : 450);
+  const alvo = $('#form-cliente').hidden ? campo : $('#cli-numero');
+  setTimeout(() => { alvo.focus({ preventScroll: true }); alvo.select(); }, RM ? 0 : 450);
 });
 
 // menu Serviços: fecha ao tocar fora, ao escolher um item ou com Esc
@@ -1626,7 +1625,7 @@ entrada();
 
 // código na URL: /r/CODIGO (QR code da comanda) ou ?c=CODIGO
 const daUrl = (location.pathname.match(/^\/r\/([^/]+)/) || [])[1] || new URLSearchParams(location.search).get('c');
-if (daUrl) { campo.value = decodeURIComponent(daUrl); rastrear(campo.value, { auto: true }); }
+if (daUrl) { $('#form-cliente').hidden = true; $('#form-rastreio').hidden = false; campo.value = decodeURIComponent(daUrl); rastrear(campo.value, { auto: true }); }
 
 // depois carrega o que a loja editou no painel
 fetch('/api/data').then((r) => r.json()).then((j) => {
