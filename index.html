@@ -1340,7 +1340,7 @@ function diaPrevisto(iso) {
   if (dif === 1) return 'amanhã, ' + longo;
   return longo;
 }
-// "Segunda a sexta, 7h30 às 18h; Sábado, 7h às 13h" (sem os dias fechados)
+// "Segunda a sexta, 7h30 às 18h; Sábado e domingo, 9h30 às 11h30, só retirada e coleta" (sem os dias fechados)
 const horarioCurto = () => (D.loja.horarios || []).filter((h) => !/fechad/i.test(h.horas)).map((h) => h.dias + ', ' + h.horas).join('; ') || 'no horário de funcionamento';
 const maiuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -1564,7 +1564,6 @@ function clienteHTML(j) {
         : '<div class="verde"><dt>Pagamentos</dt><dd>Tudo pago</dd></div>') +
       '<div' + (c.credito > 0 ? ' class="verde"' : '') + '><dt>Crédito na loja</dt><dd>' + brl(c.credito || 0) + '</dd></div>' +
       '<div><dt>Pedidos feitos</dt><dd>' + (c.pedidos || 0) + '</dd></div>' +
-      '<div><dt>Total em pedidos</dt><dd>' + brl(c.gasto || 0) + '</dd></div>' +
     '</dl>' +
     '<div class="recibo-grade">' +
       '<div class="cli-bloco"><h3>Na loja agora</h3>' + (abertas.length ? '<ul class="ordens">' + abertas.map(ordemHTML).join('') + '</ul>' : '<p class="balcao">Nenhuma roupa na loja agora.</p>') + '</div>' +

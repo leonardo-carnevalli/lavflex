@@ -25,8 +25,7 @@ function makeDefaults() {
       instagram: 'lavflexmarilia',
       horarios: [
         { dias: 'Segunda a sexta', horas: '7h30 às 18h' },
-        { dias: 'Sábado', horas: '7h às 13h' },
-        { dias: 'Domingo', horas: 'Fechado' }
+        { dias: 'Sábado e domingo', horas: '9h30 às 11h30, só retirada e coleta' }
       ],
       prazoDias: 3, // previsão padrão de um pedido novo; o balcão pode mudar em cada pedido
       notaGoogle: '4,7',

@@ -24,7 +24,8 @@ module.exports = async (req, res) => {
       ok: true,
       cliente: {
         numero: id, nome: String(c.nome || '').split(' ')[0],
-        pedidos: c.pedidos || 0, gasto: c.gasto || 0, aPagar: c.aPagar || 0, credito: c.credito || 0, creditos: c.creditos || []
+        // o total já gasto não vai ao cliente (pedido do Renato em 09/12/2026)
+        pedidos: c.pedidos || 0, aPagar: c.aPagar || 0, credito: c.credito || 0, creditos: c.creditos || []
       },
       ordens, atualizado: sis.visto
     });
