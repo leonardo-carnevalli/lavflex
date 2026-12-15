@@ -25,11 +25,12 @@ function makeDefaults() {
       instagram: 'lavflexmarilia',
       horarios: [
         { dias: 'Segunda a sexta', horas: '7h30 às 18h' },
-        { dias: 'Sábado e domingo', horas: '9h30 às 11h30, só retirada e coleta' }
+        { dias: 'Sábado e domingo', horas: '9h30 às 11h30, só retirada e coleta' },
+        { dias: 'Feriados', horas: 'Fechado' }
       ],
       prazoDias: 3, // previsão padrão de um pedido novo; o balcão pode mudar em cada pedido
-      notaGoogle: '4,7',
-      avaliacoesGoogle: 32,
+      notaGoogle: '4,9',
+      avaliacoesGoogle: 79,
       avaliarGoogle: '', // link "Pedir avaliações" do Perfil da Empresa; vazio usa o link do Maps
       mostrarPlanos: true // seção de planos no site; o painel liga e desliga
     },

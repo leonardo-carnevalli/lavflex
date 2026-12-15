@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lav-Flex Lavanderia | Wet Cleaning em Marília</title>
-<meta name="description" content="Lavanderia de roupas finas e de grife em Marília-SP. Wet Cleaning com água e produtos biodegradáveis, lava e seca sem esperar na máquina, busca e entrega, passadoria com entrega plastificada e rastreio da sua roupa pelo código da comanda.">
+<title>Lavanderia em Marília | Lav-Flex: Wet Cleaning, passadoria e lava e seca</title>
+<meta name="description" content="Lavanderia em Marília desde 2013: lava e seca, passadoria peça por peça, Wet Cleaning, tênis, tapete e cortina. Busca e entrega e estacionamento grátis.">
 <meta name="theme-color" content="#1EA7E6">
 <link rel="icon" href="/img/logo-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/logo-192.png">
@@ -124,9 +124,10 @@ p { margin: 0 0 1em; }
 .bolha::after { content: ''; position: absolute; right: 18%; bottom: 14%; width: 26%; height: 12%; border-radius: 50%; border-bottom: 2px solid rgba(255,255,255,.7); transform: rotate(-30deg); }
 .hero { position: relative; z-index: 1; padding: 32px 0 56px; }
 .hero .wrap { display: grid; gap: 40px; }
-.hero h1 { font-size: clamp(2.3rem, 10.2vw, 4.4rem); color: var(--tinta); }
-.hero h1 .ln { display: block; overflow: hidden; padding: 0 .12em .07em 0; margin-bottom: -.07em; }
-.hero h1 .ln > span { display: block; }
+.hero-h1 { font-size: 1.02rem; font-weight: 700; line-height: 1.35; color: var(--tinta); margin: 0 0 14px; max-width: 30em; text-wrap: balance; }
+.hero .slogan { font-size: clamp(2.3rem, 10.2vw, 4.4rem); color: var(--tinta); }
+.hero .slogan .ln { display: block; overflow: hidden; padding: 0 .12em .07em 0; margin-bottom: -.07em; }
+.hero .slogan .ln > span { display: block; }
 .hero .lead { margin: 20px 0 26px; color: var(--tinta); font-weight: 500; }
 .hero-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 .hero-acoes .btn { font-size: 1rem; padding: 0 20px; }
@@ -319,7 +320,6 @@ p { margin: 0 0 1em; }
 .compara td:last-child { color: #fff; font-weight: 600; }
 
 /* serviços: etiquetas tecidas, com pesponto e dobra no topo */
-.lava-seca .cab { margin-bottom: 28px; }
 .lava-seca .lead strong { color: var(--tinta); }
 .ls-intro { font-weight: 700; font-size: 1.05rem; margin: 0 0 14px; }
 .ls-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -328,6 +328,13 @@ p { margin: 0 0 1em; }
 .ls-lista p { margin: 0; color: var(--suave); line-height: 1.5; }
 .ls-lista strong { color: var(--tinta); }
 .ls-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; }
+.ls-texto .lead { margin: 16px 0 28px; }
+.ls-n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--tinta); color: #fff; font-weight: 800; font-size: 1rem; }
+.ls-passos li { grid-template-columns: 34px 1fr; align-items: center; }
+.ls-passos p { color: var(--tinta); }
+.ls-wet { margin: 20px 0 0; color: var(--suave); }
+.ls-video { margin-top: 32px; width: 100%; max-width: 400px; }
+.ls-video .instagram-media, .ls-video iframe { min-width: 0 !important; max-width: 100% !important; }
 .etiquetas { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .etiqueta {
   position: relative; padding: 46px 28px 32px; border-radius: 2px 2px 6px 6px; text-align: center;
@@ -479,7 +486,9 @@ p { margin: 0 0 1em; }
 
 /* visite */
 .visite { display: grid; gap: 36px; }
-.visite address { font-style: normal; font-size: 1.15rem; margin: 18px 0 22px; }
+.visite address { font-style: normal; font-size: 1.15rem; margin: 18px 0 8px; }
+.estac { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; font-weight: 600; color: var(--tinta); }
+.estac b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: var(--navy); color: #fff; font-size: .95rem; }
 .horas { margin: 0 0 26px; padding: 0; max-width: 26em; }
 .horas div { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--linha); }
 .horas dt { font-weight: 600; }
@@ -609,8 +618,10 @@ p { margin: 0 0 1em; }
   .final { padding: 104px 0 72px; }
 }
 @media (min-width: 960px) {
-  .lava-seca { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
-  .lava-seca .cab { margin: 0; grid-template-columns: 1fr; align-content: start; }
+  .lava-seca { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); grid-template-areas: "texto video" "acoes video"; column-gap: 64px; align-items: start; }
+  .ls-texto { grid-area: texto; }
+  .ls-video { grid-area: video; margin-top: 0; }
+  .ls-acoes { grid-area: acoes; }
   .lava-seca .tit { font-size: clamp(2rem, 3.4vw, 2.7rem); }
   /* a comanda desce numa corda longa e o título corre por cima dela, em duas linhas */
   /* a corda encurta em telas baixas para o botão Rastrear caber na primeira dobra */
@@ -619,7 +630,7 @@ p { margin: 0 0 1em; }
   .hero .wrap { grid-template-columns: minmax(0, 1fr) 410px; gap: 48px; align-items: start; }
   /* sobe junto com a corda, para "resto." não encostar na comanda */
   .hero-texto { padding-top: clamp(44px, calc(100svh - 616px), 72px); }
-  .hero h1 { position: relative; z-index: 3; font-size: min(3.75rem, calc((100vw - 300px) / 14.6)); margin-right: calc(-48px - 205px + 34px); }
+  .hero .slogan { position: relative; z-index: 3; font-size: min(3.75rem, calc((100vw - 300px) / 14.6)); margin-right: calc(-48px - 205px + 34px); }
   .tag-col { padding-top: 0; }
   .trilho { top: -1px; border-radius: 0 0 3px 3px; }
   .tag-drop { width: 410px; }
@@ -688,7 +699,7 @@ p { margin: 0 0 1em; }
 <header class="topo" id="topo">
   <div class="wrap">
     <a class="topo-marca" href="/" aria-label="Lav-Flex Lavanderia, início">
-      <img src="/img/logo.webp" alt="" width="60" height="60">
+      <img src="/img/logo.webp" alt="Lav-Flex Lavanderia em Marília" width="60" height="60">
       <span class="palavra" aria-hidden="true"><b>Lav-<i>Flex</i></b><small>Lavanderia em Marília</small></span>
     </a>
     <nav aria-label="Seções">
@@ -724,7 +735,8 @@ p { margin: 0 0 1em; }
   <section class="hero" aria-labelledby="titulo">
     <div class="wrap">
       <div class="hero-texto">
-        <h1 class="disp" id="titulo"><span class="ln"><span>Vai viver.</span></span><span class="ln"><span>A gente cuida do resto.</span></span></h1>
+        <h1 class="hero-h1" id="titulo">Lavanderia em Marília com Wet Cleaning e passadoria peça por peça</h1>
+        <p class="disp slogan"><span class="ln"><span>Vai viver.</span></span><span class="ln"><span>A gente cuida do resto.</span></span></p>
         <p class="lead hero-sub">Lavanderia de roupas finas e de grife em Marília. Lavamos com Wet Cleaning: água, temperatura controlada e produtos biodegradáveis. A peça volta com a cor e o caimento de antes, sem cheiro de química.</p>
         <div class="hero-acoes">
           <a class="btn btn-laranja" data-wa="Olá! Vim pelo site da Lav-Flex e quero um orçamento." href="https://wa.me/5514998852752" target="_blank" rel="noopener">
@@ -732,7 +744,7 @@ p { margin: 0 0 1em; }
           <a class="link alvo" href="#precos">Ver a tabela de preços</a>
         </div>
         <div class="hero-selos">
-          <p class="nota"><span class="estrelas" data-estrelas></span><span data-nota-txt>Nota 4,7 no Google, com 32 avaliações</span></p>
+          <p class="nota"><span class="estrelas" data-estrelas></span><span data-nota-txt>4,9 no Google · 79 avaliações</span></p>
           <a class="end-mapa" data-mapa href="https://www.google.com/maps/search/?api=1&query=Lav-Flex+Lavanderia+Av.+Santo+Ant%C3%B4nio+3220+Mar%C3%ADlia" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
             <span>Av. Santo Antônio, 3220, Polon<small>Como chegar no Google Maps</small></span></a>
@@ -824,22 +836,26 @@ p { margin: 0 0 1em; }
 
 <section class="secao fundo-branco" id="lava-e-seca" aria-labelledby="ls-titulo">
   <div class="wrap lava-seca">
-    <div class="cab">
-      <h2 class="tit" id="ls-titulo">Lava e seca com a qualidade Wet-Cleaning</h2>
-      <p class="lead">Chega de perder seu tempo carregando peso, ficando horas sentado esperando as máquinas terminarem e tendo que dobrar tudo no final. Na <strong>Lav-Flex</strong>, você ganha o seu tempo de volta.</p>
+    <div class="ls-texto">
+      <h2 class="tit" id="ls-titulo">Lava e seca em Marília: você deixa, a gente devolve dobrado</h2>
+      <p class="lead">Chega de perder tempo carregando peso, esperando máquina e dobrando tudo no final. Na <strong>Lav-Flex</strong>, você deixa suas roupas do dia a dia com a gente (ou pede para buscarmos em casa) e recebe tudo pronto, peça por peça.</p>
+      <h3 class="ls-intro">Como cuidamos do seu lava e seca</h3>
+      <ol class="ls-lista ls-passos">
+        <li><span class="ls-n" aria-hidden="true">1</span><p>Conferimos peça por peça e tratamos as manchas antes de lavar.</p></li>
+        <li><span class="ls-n" aria-hidden="true">2</span><p>Separamos por cor e tipo de tecido.</p></li>
+        <li><span class="ls-n" aria-hidden="true">3</span><p>Lavamos com produtos biodegradáveis e hipoalergênicos, sem cheiro forte.</p></li>
+        <li><span class="ls-n" aria-hidden="true">4</span><p>Secamos e dobramos na hora em que a roupa sai da secadora, para não amassar.</p></li>
+        <li><span class="ls-n" aria-hidden="true">5</span><p>Embalamos tudo em um só pacote, identificado com o seu nome.</p></li>
+      </ol>
+      <p class="ls-wet">Para ternos, vestidos e peças finas, temos o <a class="link" href="#wet-cleaning">Wet Cleaning</a>, a lavagem profissional sem solvente.</p>
     </div>
-    <div>
-      <p class="ls-intro">Aqui você tem a verdadeira comodidade:</p>
-      <ul class="ls-lista">
-        <li><svg aria-hidden="true"><use href="#ic-sacola"/></svg><p><strong>Praticidade total:</strong> Basta deixar suas peças com a gente (ou pedir para nossa equipe <strong>buscar e entregar</strong> na sua casa).</p></li>
-        <li><svg aria-hidden="true"><use href="#ic-gota"/></svg><p><strong>Tecnologia superior:</strong> Enquanto você aproveita o seu dia, nós cuidamos de tudo com o processo profissional <strong>Wet Cleaning</strong> (limpeza profunda com água e produtos biodegradáveis, hipoalergênicos e sem cheiro de química).</p></li>
-        <li><svg aria-hidden="true"><use href="#ic-maquina"/></svg><p><strong>Resultado impecável:</strong> Suas roupas voltam limpas, dobradas e perfeitas, sem o estresse de ficar de olho no relógio ou na máquina.</p></li>
-      </ul>
-      <div class="ls-acoes">
-        <a class="btn btn-laranja" data-wa="Olá! Vim pelo site e quero saber do lava e seca da Lav-Flex." href="https://wa.me/5514998852752" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-zap"/></svg>Pedir lava e seca no WhatsApp</a>
-        <a class="link" data-wa="Olá! Vocês buscam e entregam a roupa no meu bairro?" href="https://wa.me/5514998852752" target="_blank" rel="noopener">Pedir para buscar em casa</a>
-      </div>
+    <div class="ls-video">
+      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DgdqLzyhHIb/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/reel/DgdqLzyhHIb/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">Ver esse post no Instagram</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/reel/DgdqLzyhHIb/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">Um post compartilhado por Lav-Flex | Lavanderia em Marília Lava e Seca. (@lavflexmarilia)</a></p></div></blockquote>
+    </div>
+    <div class="ls-acoes">
+      <a class="btn btn-laranja" data-wa="Olá! Vim pelo site e quero saber do lava e seca da Lav-Flex." href="https://wa.me/5514998852752" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-zap"/></svg>Pedir lava e seca no WhatsApp</a>
+      <a class="link" data-wa="Olá! Vocês buscam e entregam a roupa no meu bairro?" href="https://wa.me/5514998852752" target="_blank" rel="noopener">Pedir para buscar em casa</a>
     </div>
   </div>
 </section>
@@ -869,7 +885,7 @@ p { margin: 0 0 1em; }
       <svg class="simb" aria-hidden="true"><use href="#ic-sacola"/></svg>
       <div>
         <h3>Busca e entrega</h3>
-        <p>A Lav-Flex busca, lava, passa e entrega na sua casa. Consulte bairros, taxa e prazo pelo WhatsApp.</p>
+        <p>Atendemos toda Marília, inclusive a zona norte, com busca e entrega. A Lav-Flex busca, lava, passa e entrega na sua casa. Consulte taxa e prazo pelo WhatsApp.</p>
       </div>
       <a class="btn btn-linha" data-wa="Olá! Vocês fazem busca e entrega no meu bairro?" href="https://wa.me/5514998852752" target="_blank" rel="noopener">Consultar busca e entrega</a>
     </div>
@@ -974,8 +990,8 @@ p { margin: 0 0 1em; }
     <div class="depo-cab">
       <h2 class="tit" id="depo-titulo">Quem já deixou a roupa com a gente</h2>
       <div class="selo" id="selo">
-        <span class="selo-nota" data-nota>4,7</span>
-        <span class="selo-txt"><span class="estrelas" data-estrelas></span><span><strong>de 5 no Google</strong><br><span data-aval>32 avaliações</span></span></span>
+        <span class="selo-nota" data-nota>4,9</span>
+        <span class="selo-txt"><span class="estrelas" data-estrelas></span><span><strong>de 5 no Google</strong><br><span data-aval>79 avaliações</span></span></span>
       </div>
     </div>
     <div class="depos" id="depos"></div>
@@ -987,6 +1003,7 @@ p { margin: 0 0 1em; }
     <div>
       <h2 class="tit" id="contato-titulo">Venha até a loja</h2>
       <address id="endereco">Av. Santo Antônio, 3220, Polon, Marília/SP, 17507-050</address>
+      <p class="estac"><b aria-hidden="true">P</b>Estacionamento gratuito ao lado da loja</p>
       <dl class="horas" id="horas"></dl>
       <div class="visite-acoes">
         <a class="btn btn-navy" data-wa="Olá! Vim pelo site da Lav-Flex." href="https://wa.me/5514998852752" target="_blank" rel="noopener">
@@ -1015,7 +1032,7 @@ p { margin: 0 0 1em; }
   <div class="wrap">
     <div class="costura" aria-hidden="true"></div>
     <div class="rod-marca">
-      <img src="/img/logo.webp" alt="Lav-Flex" width="60" height="60">
+      <img src="/img/logo.webp" alt="Lav-Flex Lavanderia em Marília" width="60" height="60">
       <p>Lav-Flex Lavanderia<span>Wet Cleaning e passadoria em Marília</span></p>
     </div>
     <p class="rod-info"><a id="rod-tel" href="tel:+5514998852752">(14) 99885-2752</a><br><a href="/conta">Minha conta</a></p>
@@ -1059,7 +1076,7 @@ function renderLoja() {
   const L = D.loja;
   $$('[data-wa]').forEach((a) => (a.href = waLink(a.dataset.wa)));
   $$('[data-estrelas]').forEach((el) => { el.innerHTML = estrelasHTML(L.notaGoogle); el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'Nota ' + L.notaGoogle + ' de 5'); });
-  $$('[data-nota-txt]').forEach((el) => (el.textContent = 'Nota ' + L.notaGoogle + ' no Google, com ' + L.avaliacoesGoogle + ' avaliações'));
+  $$('[data-nota-txt]').forEach((el) => (el.textContent = L.notaGoogle + ' no Google · ' + L.avaliacoesGoogle + ' avaliações'));
   $$('[data-nota]').forEach((el) => (el.textContent = L.notaGoogle));
   $$('[data-aval]').forEach((el) => (el.textContent = L.avaliacoesGoogle + ' avaliações'));
   $('#endereco').textContent = L.endereco;
@@ -1211,7 +1228,7 @@ $('#arara-itens').innerHTML = Array.from({ length: 10 }, () => '<span class="cab
 // ---------- entrada do topo: o único momento orquestrado (até ~1,8 s) ----------
 // o título sobe linha a linha; a comanda cai na corda, estica uma vez e balança até parar
 function entrada() {
-  const linhas = $$('.hero h1 .ln > span'), resto = [$('.hero-sub'), $('.hero-acoes'), $('.hero-selos')];
+  const linhas = $$('.hero .slogan .ln > span'), resto = [$('.hero-h1'), $('.hero-sub'), $('.hero-acoes'), $('.hero-selos')];
   const drop = $('#tag-drop'), fixas = $$('.ceu .b-fixa');
   if (RM) {
     [...linhas, ...resto, drop, ...fixas].forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }));
@@ -1636,5 +1653,6 @@ fetch('/api/data').then((r) => r.json()).then((j) => {
   renderTudo();
 }).catch(() => {});
 </script>
+<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>

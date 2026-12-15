@@ -33,8 +33,8 @@ const tags = `<link rel="canonical" href="${SITE}/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="${SITE}/">
-<meta property="og:title" content="Lav-Flex Lavanderia, Marília">
-<meta property="og:description" content="Lavanderia de roupas finas com Wet Cleaning em Marília. Veja os preços e acompanhe sua roupa pelo código.">
+<meta property="og:title" content="Lavanderia em Marília | Lav-Flex: Wet Cleaning, passadoria e lava e seca">
+<meta property="og:description" content="Lavanderia em Marília desde 2013: lava e seca, passadoria peça por peça, Wet Cleaning, tênis, tapete e cortina. Busca e entrega e estacionamento grátis.">
 <meta property="og:image" content="${SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
