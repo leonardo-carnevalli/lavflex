@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agende sua coleta | Lav-Flex Lavanderia em Marília</title>
+<meta name="description" content="Agende a coleta da sua roupa em casa. A Lav-Flex busca, lava, passa e entrega em toda Marília.">
+<link rel="canonical" href="https://lavflexmarilia.com.br/agendar">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<script src="/ga.js" defer></script>
+<style>
+:root { --navy: #1D4E9E; --tinta: #0F2A5C; --laranja-forte: #BA5814; --algodao: #F4F7FB; --borda: #D5DEEB; --suave: #4E5D78; --erro: #B3261E; --ok: #1F6B3A; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Archivo', system-ui, sans-serif; font-size: 17px; line-height: 1.55; color: var(--tinta); background: var(--algodao); }
+header { background: #fff; border-bottom: 1px solid var(--borda); }
+.topo { max-width: 720px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.marca { display: flex; align-items: center; gap: 10px; color: var(--navy); text-decoration: none; font-weight: 900; font-style: italic; font-stretch: 125%; font-size: 1.35rem; }
+.marca img { width: 44px; height: 44px; }
+.voltar { color: var(--navy); font-weight: 600; }
+main { max-width: 720px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.1; margin: 0 0 8px; font-stretch: 112%; }
+.intro { color: var(--suave); margin: 0 0 24px; }
+form, .feito { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 22px; }
+fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+legend { font-weight: 800; font-size: 1.1rem; margin-bottom: 10px; }
+.linha { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+.linha.tres { grid-template-columns: 2fr 1fr; }
+@media (max-width: 560px) { .linha, .linha.tres { grid-template-columns: 1fr; } }
+label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 12px; }
+label small { font-weight: 400; color: var(--suave); }
+input, textarea { display: block; width: 100%; margin-top: 4px; padding: 12px; font: inherit; color: inherit; border: 1.5px solid var(--borda); border-radius: 8px; background: #fff; min-height: 48px; }
+input:focus, textarea:focus { outline: 3px solid rgba(29, 78, 158, .25); border-color: var(--navy); }
+textarea { min-height: 80px; resize: vertical; }
+.periodos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.periodos label { margin: 0; border: 1.5px solid var(--borda); border-radius: 8px; padding: 12px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
+.periodos input { width: auto; min-height: 0; margin: 4px 0 0; }
+.periodos label:has(input:checked) { border-color: var(--navy); background: #EEF3FB; }
+.periodos span small { display: block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 10px; font: inherit; font-weight: 800; cursor: pointer; text-decoration: none; }
+.btn-navy { background: var(--navy); color: #fff; box-shadow: 0 3px 0 var(--tinta); width: 100%; font-size: 1.1rem; }
+.btn-navy:disabled { opacity: .6; cursor: wait; }
+.btn-laranja { background: var(--laranja-forte); color: #fff; box-shadow: 0 3px 0 #7E3A0B; }
+.erro { color: var(--erro); font-weight: 600; margin: 0 0 14px; }
+.nota { color: var(--suave); font-size: .9rem; margin: 12px 0 0; }
+.escondido { position: absolute; left: -9999px; }
+.feito h2 { margin: 0 0 8px; color: var(--ok); }
+.rodape { max-width: 720px; margin: 0 auto; padding: 0 20px 36px; font-size: .9rem; color: var(--suave); }
+.rodape a { color: var(--navy); }
+.rodape .vetor { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--tinta); }
+</style>
+</head>
+<body>
+<header><div class="topo">
+  <a class="marca" href="/"><img src="/img/logo-512.png" alt="">Lav-Flex</a>
+  <a class="voltar" href="/">Voltar ao site</a>
+</div></header>
+<main>
+  <h1>Agende sua coleta</h1>
+  <p class="intro">A Lav-Flex busca a roupa na sua casa em toda Marília. Preencha os dados e a loja confirma pelo WhatsApp.</p>
+
+  <form id="form" novalidate>
+    <input class="escondido" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="cliente" id="cliente">
+    <fieldset>
+      <legend>Seus dados</legend>
+      <label>Nome completo<input name="nome" autocomplete="name" required maxlength="80"></label>
+      <div class="linha">
+        <label>Celular com DDD<input name="celular" type="tel" inputmode="tel" autocomplete="tel" placeholder="(14) 99999-9999" required maxlength="20"></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="100" placeholder="seu@email.com"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Onde buscar</legend>
+      <div class="linha">
+        <label>CEP<input name="cep" id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="17500-000" maxlength="9"></label>
+        <label>Cidade<input name="cidade" id="cidade" autocomplete="address-level2" value="Marília" maxlength="40"></label>
+      </div>
+      <div class="linha tres">
+        <label>Rua<input name="rua" id="rua" autocomplete="address-line1" required maxlength="100"></label>
+        <label>Número<input name="numero" id="numero" inputmode="numeric" required maxlength="15"></label>
+      </div>
+      <div class="linha">
+        <label>Bairro<input name="bairro" id="bairro" required maxlength="60"></label>
+        <label>Complemento <small>(apto, bloco, portaria)</small><input name="complemento" autocomplete="address-line2" maxlength="60"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Quando buscar</legend>
+      <label>Dia<input name="data" id="data" type="date" required></label>
+      <div class="periodos" role="radiogroup" aria-label="Período">
+        <label><input type="radio" name="periodo" value="manhã" required><span><strong>Manhã</strong><small>das 8h às 12h</small></span></label>
+        <label><input type="radio" name="periodo" value="tarde"><span><strong>Tarde</strong><small>das 13h às 18h</small></span></label>
+      </div>
+      <p class="nota">Coleta de segunda a sexta, e no sábado só de manhã.</p>
+      <label style="margin-top:14px;">O que vai mandar <small>(opcional)</small><textarea name="obs" maxlength="300" placeholder="Ex.: 3 ternos e 1 edredom casal. Ligar antes de subir."></textarea></label>
+    </fieldset>
+    <p class="erro" id="erro" role="alert" hidden></p>
+    <button class="btn btn-navy" id="enviar" type="submit">Agendar coleta</button>
+    <p class="nota">Seus dados são usados só para a coleta e o cadastro na Lav-Flex.</p>
+  </form>
+
+  <div class="feito" id="feito" hidden>
+    <h2>Pedido de coleta enviado</h2>
+    <p id="resumo"></p>
+    <p>A loja confirma o horário pelo WhatsApp. Se for urgente, chame agora:</p>
+    <a class="btn btn-laranja" id="zap" target="_blank" rel="noopener" href="https://wa.me/5514998852752">Falar com a Lav-Flex no WhatsApp</a>
+  </div>
+</main>
+<footer class="rodape">
+  <a class="vetor" href="https://vetoragencia.com.br" target="_blank" rel="noopener"><img src="/img/vetor.svg" alt="" width="22" height="22">Desenvolvido por <b>Vetor Agência</b></a>
+  · <a href="https://instagram.com/vetor_agencia" target="_blank" rel="noopener">@vetor_agencia</a>
+</footer>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const f = $('#form');
+  const z = (n) => String(n).padStart(2, '0');
+  const iso = (d) => d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  const hoje = new Date();
+  $('#data').min = iso(hoje);
+  const max = new Date(); max.setDate(max.getDate() + 60); $('#data').max = iso(max);
+  const q = new URLSearchParams(location.search);
+  if (/^\d+$/.test(q.get('cliente') || '')) $('#cliente').value = q.get('cliente');
+
+  // celular: (14) 99999-9999 enquanto digita
+  f.celular.addEventListener('input', () => {
+    const d = f.celular.value.replace(/\D/g, '').slice(0, 11);
+    f.celular.value = d.length > 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4) : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d;
+  });
+  // CEP: preenche rua, bairro e cidade
+  $('#cep').addEventListener('input', async () => {
+    const d = $('#cep').value.replace(/\D/g, '').slice(0, 8);
+    $('#cep').value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+    if (d.length !== 8) return;
+    try {
+      const r = await (await fetch('https://viacep.com.br/ws/' + d + '/json/')).json();
+      if (r.erro) return;
+      if (r.logradouro) $('#rua').value = r.logradouro;
+      if (r.bairro) $('#bairro').value = r.bairro;
+      if (r.localidade) $('#cidade').value = r.localidade;
+      $('#numero').focus();
+    } catch (e) {}
+  });
+  const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const erro = $('#erro'); erro.hidden = true;
+    const dados = Object.fromEntries(new FormData(f).entries());
+    const msg = [];
+    if ((dados.nome || '').trim().length < 3) msg.push('seu nome');
+    if ((dados.celular || '').replace(/\D/g, '').length < 10) msg.push('o celular com DDD');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((dados.email || '').trim())) msg.push('um e-mail válido');
+    if (!dados.rua || !dados.numero || !dados.bairro) msg.push('rua, número e bairro');
+    if (!dados.data) msg.push('o dia');
+    if (!dados.periodo) msg.push('o período');
+    if (msg.length) { erro.textContent = 'Falta preencher: ' + msg.join(', ') + '.'; erro.hidden = false; return; }
+    const btn = $('#enviar'); btn.disabled = true; btn.textContent = 'Enviando...';
+    try {
+      const r = await fetch('/api/coleta', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(dados) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'Não consegui enviar agora.');
+      const d = new Date(dados.data + 'T12:00:00');
+      const quando = DIAS[d.getDay()] + ', ' + z(d.getDate()) + '/' + z(d.getMonth() + 1) + ', de ' + dados.periodo;
+      $('#resumo').textContent = 'Coleta para ' + quando + ', na ' + dados.rua + ', ' + dados.numero + ' - ' + dados.bairro + '.';
+      $('#zap').href = 'https://wa.me/5514998852752?text=' + encodeURIComponent('Olá! Acabei de agendar uma coleta pelo site para ' + quando + '. Meu nome é ' + dados.nome.trim() + '.');
+      f.hidden = true; $('#feito').hidden = false; window.scrollTo(0, 0);
+    } catch (err) {
+      erro.textContent = err.message + ' Se preferir, chame a Lav-Flex no WhatsApp.'; erro.hidden = false;
+    } finally { btn.disabled = false; btn.textContent = 'Agendar coleta'; }
+  });
+})();
+</script>
+</body>
+</html>

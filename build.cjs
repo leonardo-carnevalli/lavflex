@@ -10,7 +10,7 @@ const SERVICOS = ['lavagem-de-tapete-marilia', 'lavagem-de-cortina-marilia', 'la
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-['index.html', 'painel.html', 'conta.html', 'seed.js', 'ga.js', 'servico.css', 'img', 'og.png', ...SERVICOS.map((s) => s + '.html')].forEach((rel) => {
+['index.html', 'painel.html', 'conta.html', 'agendar.html', 'seed.js', 'ga.js', 'servico.css', 'img', 'og.png', ...SERVICOS.map((s) => s + '.html')].forEach((rel) => {
   const from = path.join(ROOT, rel);
   if (fs.existsSync(from)) fs.cpSync(from, path.join(OUT, rel), { recursive: true });
 });
@@ -48,5 +48,5 @@ const idx = path.join(OUT, 'index.html');
 if (fs.existsSync(idx)) fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replace('</head>', () => tags)); // função: "$$" do priceRange não vira "$"
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /painel\nDisallow: /conta\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  ['/', ...SERVICOS.map((s) => '/' + s)].map((u) => `  <url><loc>${SITE}${u}</loc></url>\n`).join('') + `</urlset>\n`);
+  ['/', '/agendar', ...SERVICOS.map((s) => '/' + s)].map((u) => `  <url><loc>${SITE}${u}</loc></url>\n`).join('') + `</urlset>\n`);
 console.log('public/ pronto');

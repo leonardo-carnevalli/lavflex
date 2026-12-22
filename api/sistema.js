@@ -30,7 +30,6 @@ module.exports = async (req, res) => {
       nome: clean(c.nome, 40),
       tel4: clean(c.tel4, 8).replace(/\D/g, '').slice(-4),
       pedidos: Math.round(num(c.pedidos, 1e6)),
-      gasto: cents(num(c.gasto, 1e8)),
       aPagar: cents(num(c.aPagar, 1e8)),
       credito: cents(num(c.credito, 1e7)),
       creditos: (Array.isArray(c.creditos) ? c.creditos : []).slice(0, 10).map((m) => ({
@@ -40,7 +39,14 @@ module.exports = async (req, res) => {
         saldo: cents(num(m.saldo, 1e7)),
         rol: inteiro(m.rol),
         obs: clean(m.obs, 60)
-      }))
+      })),
+      // coletas e entregas agendadas no sistema da loja (pedido do Renato em 22/12/2026)
+      coletas: (Array.isArray(c.coletas) ? c.coletas : []).slice(0, 10).map((k) => ({
+        data: clean(k.data, 25),
+        hora: clean(k.hora, 20),
+        tipo: clean(k.tipo, 20),
+        endereco: clean(k.endereco, 120)
+      })).filter((k) => k.data)
     };
   });
 
@@ -53,6 +59,8 @@ module.exports = async (req, res) => {
       cliente: inteiro(o.cliente),
       producao: PRODUCAO.includes(o.producao) ? o.producao : 'producao',
       prontoEm: clean(o.prontoEm, 25),
+      entregueEm: clean(o.entregueEm, 25),
+      forma: clean(o.forma, 30),
       pagamento: PAGAMENTO.includes(o.pagamento) ? o.pagamento : 'pendente',
       total: cents(num(o.total, 1e6)),
       restante: cents(num(o.restante, 1e6)),

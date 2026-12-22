@@ -200,6 +200,12 @@ p { margin: 0 0 1em; }
 .ordem .ordem-pg.pago { color: #1D5C2A; }
 .ord-selo { display: inline-block; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--algodao); color: var(--navy); box-shadow: inset 0 0 0 1px var(--linha); }
 .ord-selo.pronto { background: #FCE9DA; color: #8A3D0D; box-shadow: none; }
+.ordem .ordem-desde { color: #8A3D0D; font-weight: 700; }
+.ordem .ordem-zap { justify-self: start; min-height: 44px; font-size: .95rem; padding: 0 16px; }
+.ordem .ordem-zap svg { width: 18px; height: 18px; color: var(--laranja); }
+.cli-coleta { margin: 16px 0 0; display: grid; gap: 8px; }
+.cli-coleta p { margin: 0; background: #E8EFFA; border-left: 4px solid var(--navy); border-radius: 10px; padding: 12px 16px; color: var(--tinta); }
+.cli-coleta small { display: block; color: var(--suave); font-size: .88rem; margin-top: 2px; }
 .cli-atual { margin: 6px 0 0; color: var(--suave); font-size: .9rem; }
 .cli-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 26px 0 0; }
 .cli-resumo div { background: var(--algodao); border-radius: 12px; padding: 14px 16px; }
@@ -211,6 +217,7 @@ p { margin: 0 0 1em; }
 .cli-resumo .laranja dd { color: #8A3D0D; }
 @media (max-width: 560px) {
   .cli-resumo { grid-template-columns: 1fr; gap: 8px; }
+  .ordem .ordem-zap { justify-self: stretch; }
   .cli-resumo div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 16px; }
   .cli-resumo dd { margin: 0; font-size: 1.15rem; }
 }
@@ -362,7 +369,7 @@ p { margin: 0 0 1em; }
 .etiqueta.larga { margin-top: 16px; display: grid; grid-template-columns: 52px 1fr; gap: 16px 18px; align-items: center; text-align: left; }
 .etiqueta.larga p { margin: 0; max-width: 40em; }
 .etiqueta.larga .simb { margin: 0; }
-.etiqueta.larga .btn { grid-column: 1 / -1; }
+.etiqueta.larga .busca-acoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* como funciona: seis etapas em sequência */
 .e-linha, .e-fill { position: absolute; border-radius: 2px; }
@@ -604,7 +611,7 @@ p { margin: 0 0 1em; }
   .etiquetas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .etiquetas .grife { grid-column: 1 / -1; }
   .etiqueta.larga { margin-top: 20px; grid-template-columns: 52px 1fr auto; padding: 44px 36px 32px; gap: 20px 28px; }
-  .etiqueta.larga .btn { grid-column: auto; }
+  .etiqueta.larga .busca-acoes { grid-column: auto; flex-direction: column; align-items: stretch; }
   .depo-menores { grid-template-columns: 1fr 1fr; gap: 28px; }
   .convite { padding: 44px 40px 34px; }
   .convite-combos { grid-template-columns: repeat(4, 1fr); }
@@ -741,6 +748,7 @@ p { margin: 0 0 1em; }
         <div class="hero-acoes">
           <a class="btn btn-laranja" data-wa="Olá! Vim pelo site da Lav-Flex e quero um orçamento." href="https://wa.me/5514998852752" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-zap"/></svg>Pedir orçamento no WhatsApp</a>
+          <a class="btn btn-navy" href="/agendar">Agende sua coleta</a>
           <a class="link alvo" href="#precos">Ver a tabela de preços</a>
         </div>
         <div class="hero-selos">
@@ -887,7 +895,10 @@ p { margin: 0 0 1em; }
         <h3>Busca e entrega</h3>
         <p>Atendemos toda Marília, inclusive a zona norte, com busca e entrega. A Lav-Flex busca, lava, passa e entrega na sua casa. Consulte taxa e prazo pelo WhatsApp.</p>
       </div>
-      <a class="btn btn-linha" data-wa="Olá! Vocês fazem busca e entrega no meu bairro?" href="https://wa.me/5514998852752" target="_blank" rel="noopener">Consultar busca e entrega</a>
+      <div class="busca-acoes">
+        <a class="btn btn-navy" href="/agendar">Agende sua coleta</a>
+        <a class="btn btn-linha" data-wa="Olá! Vocês fazem busca e entrega no meu bairro?" href="https://wa.me/5514998852752" target="_blank" rel="noopener">Consultar busca e entrega</a>
+      </div>
     </div>
     <div class="sob-medida" id="tapete-cortina-tenis">
       <h3 class="sob-tit">Tapete, cortina e tênis</h3>
@@ -1528,6 +1539,13 @@ function dataCurta(s) {
   const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   return m ? m[3] + '/' + m[2] : '';
 }
+// "2026-12-22" vira "ter, 22/12"
+const DIA_SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+function diaCurto(s) {
+  const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return '';
+  return DIA_SEM[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()] + ', ' + m[3] + '/' + m[2];
+}
 // pagamento como o sistema da loja marca: Pago, Pago parcial ou Pendente
 function pagamentoTxt(o) {
   if (o.pagamento === 'pago') return 'Pago';
@@ -1536,25 +1554,39 @@ function pagamentoTxt(o) {
 }
 // o sistema guarda uma peça por linha ("2x CAMISA\n1x CALÇA"); no site vira "2x CAMISA, 1x CALÇA"
 const pecasTxt = (d) => String(d || '').split(/\n+/).map((l) => l.trim()).filter(Boolean).join(', ');
-function ordemHTML(o) {
+function ordemHTML(o, c) {
   o = Object.assign({}, o, { descricao: pecasTxt(o.descricao) });
-  const prod = o.producao === 'pronto' ? (o.entrega === 'entrega' ? 'Pronto para entrega' : 'Pronto para retirada') : 'Em produção';
+  const pronta = o.producao === 'pronto';
+  const prod = pronta ? (o.entrega === 'entrega' ? 'Pronto para entrega' : 'Pronto para retirada') : 'Em produção';
+  const desde = pronta && diaCurto(o.prontoEm) ? 'Pronta desde ' + diaCurto(o.prontoEm) : '';
+  const combinar = pronta ? '<a class="btn btn-linha ordem-zap" target="_blank" rel="noopener" href="' +
+    esc(waLink('Olá! Sou o cliente nº ' + (c ? c.numero : '') + '. O rol ' + o.rol + ' está pronto e quero combinar a retirada ou a entrega.')) +
+    '"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-zap"/></svg>Combinar retirada ou entrega</a>' : '';
   const det = [];
   if (o.pecas) det.push(o.pecas + (o.pecas === 1 ? ' peça' : ' peças'));
   if (o.entrada) det.push('entrada ' + dataCurta(o.entrada));
   if (o.producao === 'producao' && o.previsao) det.push('previsão ' + dataCurta(o.previsao));
   return '<li class="ordem"><div class="ordem-topo"><span class="ordem-rol">Rol ' + o.rol + '</span><span class="ord-selo ' + (o.producao === 'pronto' ? 'pronto' : '') + '">' + esc(prod) + '</span></div>' +
+    (desde ? '<p class="ordem-desde">' + esc(desde) + '</p>' : '') +
     (o.descricao ? '<p>' + esc(o.descricao) + '</p>' : '') +
     (det.length ? '<p>' + esc(det.join(' · ')) + '</p>' : '') +
-    '<p class="ordem-pg' + (o.pagamento === 'pago' ? ' pago' : '') + '">' + esc(pagamentoTxt(o)) + '</p></li>';
+    '<p class="ordem-pg' + (o.pagamento === 'pago' ? ' pago' : '') + '">' + esc(pagamentoTxt(o)) + '</p>' + combinar + '</li>';
 }
 function histHTML(o) {
   o = Object.assign({}, o, { descricao: pecasTxt(o.descricao) });
-  const data = dataCurta(o.entrada || o.previsao);
+  const data = o.entregueEm && dataCurta(o.entregueEm) ? 'entregue ' + diaCurto(o.entregueEm) : dataCurta(o.entrada || o.previsao);
   const pago = o.pagamento === 'pago';
+  const pgTxt = pago ? 'Pago' + (o.forma ? ' · ' + o.forma : '') : pagamentoTxt(o);
   return '<li><span>Rol ' + o.rol + (o.descricao ? ' · ' + esc(o.descricao.length > 60 ? o.descricao.slice(0, 58) + '…' : o.descricao) : '') +
     '<small>' + esc([data, o.pecas ? o.pecas + (o.pecas === 1 ? ' peça' : ' peças') : ''].filter(Boolean).join(' · ')) + '</small></span>' +
-    '<b>' + brl(o.total) + '<small class="' + (pago ? 'mais' : 'menos') + '">' + esc(pago ? 'Pago' : pagamentoTxt(o)) + '</small></b></li>';
+    '<b>' + brl(o.total) + '<small class="' + (pago ? 'mais' : 'menos') + '">' + esc(pgTxt) + '</small></b></li>';
+}
+// "Coleta agendada: qua, 23/12, de manhã" (o sistema da loja manda a lista em cada cliente)
+function coletaTxt(k) {
+  const h = String(k.hora || '').trim();
+  const quando = /^\d{1,2}[:h]\d{0,2}/.test(h) ? 'às ' + h : h ? 'de ' + h.toLowerCase() : '';
+  const tit = /entrega/i.test(k.tipo || '') ? 'Entrega agendada' : 'Coleta agendada';
+  return tit + ': ' + [diaCurto(k.data) || dataCurta(k.data), quando].filter(Boolean).join(', ');
 }
 const TIPO_CRED = { entrada: 'Crédito adicionado', uso: 'Usado em pedido', estorno: 'Crédito devolvido' };
 function creditoHTML(m) {
@@ -1574,6 +1606,7 @@ function clienteHTML(j) {
   const prontas = abertas.filter((o) => o.producao === 'pronto').length;
   const tit = !abertas.length ? 'nenhuma roupa na loja agora.' : prontas ? (prontas === abertas.length ? 'sua roupa está pronta.' : 'parte da sua roupa está pronta.') : 'sua roupa está em produção.';
   const creditos = c.creditos || [];
+  const coletas = (c.coletas || []).filter((k) => k && k.data);
   return '<p class="recibo-cod">Cliente nº ' + c.numero + '</p>' +
     '<h2 class="tit rec-tit" id="res-titulo">' + esc(maiuscula((c.nome ? c.nome + ', ' : '') + tit)) + '</h2>' +
     (j.atualizado ? '<p class="cli-atual">Atualizado pelo sistema da loja em ' + quando(j.atualizado) + '.</p>' : '') +
@@ -1584,8 +1617,9 @@ function clienteHTML(j) {
       '<div' + (c.credito > 0 ? ' class="verde"' : '') + '><dt>Crédito na loja</dt><dd>' + brl(c.credito || 0) + '</dd></div>' +
       '<div><dt>Pedidos feitos</dt><dd>' + (c.pedidos || 0) + '</dd></div>' +
     '</dl>' +
+    (coletas.length ? '<div class="cli-coleta">' + coletas.map((k) => '<p><b>' + esc(coletaTxt(k)) + '</b>' + (k.endereco ? '<small>' + esc(k.endereco) + '</small>' : '') + '</p>').join('') + '</div>' : '') +
     '<div class="recibo-grade">' +
-      '<div class="cli-bloco"><h3>Na loja agora</h3>' + (abertas.length ? '<ul class="ordens">' + abertas.map(ordemHTML).join('') + '</ul>' : '<p class="balcao">Nenhuma roupa na loja agora.</p>') + '</div>' +
+      '<div class="cli-bloco"><h3>Na loja agora</h3>' + (abertas.length ? '<ul class="ordens">' + abertas.map((o) => ordemHTML(o, c)).join('') + '</ul>' : '<p class="balcao">Nenhuma roupa na loja agora.</p>') + '</div>' +
       '<div>' +
         (devendo.length ? '<div class="cli-bloco"><h3>Entregues sem pagamento</h3><ul class="hist">' + devendo.map(histHTML).join('') + '</ul></div>' : '') +
         '<div class="cli-bloco"><h3>Histórico</h3>' + (entregues.length ? '<ul class="hist">' + entregues.slice(0, 20).map(histHTML).join('') + '</ul>' : '<p class="balcao">Os pedidos entregues aparecem aqui.</p>') + '</div>' +
@@ -1593,6 +1627,7 @@ function clienteHTML(j) {
       '</div>' +
     '</div>' +
     '<div class="recibo-acoes cli-acoes"><a class="btn btn-navy" target="_blank" rel="noopener" href="' + esc(waLink('Olá! Sou o cliente nº ' + c.numero + ' e quero falar sobre minha roupa.')) + '"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><use href="#i-zap"/></svg>Falar com a loja</a>' +
+    '<a class="btn btn-linha" href="/agendar?cliente=' + encodeURIComponent(c.numero) + '">Agende sua coleta</a>' +
     '<button class="btn-txt link alvo" type="button" data-ir-rastreio data-sair>Sair</button></div>';
 }
 // "Sair" some com as ordens da tela e volta para o formulário

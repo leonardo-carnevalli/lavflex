@@ -33,10 +33,11 @@ http.createServer((req, res) => {
   if (/^\/r\/[^/]+$/.test(p) || p === '/') p = '/index.html';
   else if (p === '/painel') p = '/painel.html';
   else if (p === '/conta') p = '/conta.html';
+  else if (p === '/agendar') p = '/agendar.html';
   else if (/^\/lavagem-de-(tapete|cortina|tenis)-marilia$/.test(p)) p += '.html'; // cleanUrls
   else if (p === '/sitemap.xml' || p === '/robots.txt') p = '/public' + p; // gerados pelo build.cjs
   // só os arquivos do site (os mesmos que o build.cjs publica); nada de .dados-local.json, api/ ou integracao-sistema/
-  const PUBLICOS = ['/index.html', '/painel.html', '/conta.html', '/seed.js', '/ga.js', '/servico.css', '/og.png', '/public/sitemap.xml', '/public/robots.txt',
+  const PUBLICOS = ['/index.html', '/painel.html', '/conta.html', '/agendar.html', '/seed.js', '/ga.js', '/servico.css', '/og.png', '/public/sitemap.xml', '/public/robots.txt',
     '/lavagem-de-tapete-marilia.html', '/lavagem-de-cortina-marilia.html', '/lavagem-de-tenis-marilia.html'];
   if (!PUBLICOS.includes(p) && !/^\/img\/[\w.\-\/]+$/.test(p)) { res.statusCode = 404; return res.end('404'); }
   const file = path.join(ROOT, path.normalize(p));
